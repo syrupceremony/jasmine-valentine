@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jasmine_valentine.exe</title>
+
+<style>
+body {
+    margin: 0;
+    background-color: #0d1117;
+    font-family: monospace;
+    color: #00ff88;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.terminal {
+    background-color: #161b22;
+    width: 90%;
+    max-width: 500px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #00ff88;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+}
+
+#typing {
+    font-size: 15px;
+    min-height: 200px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+    display: none;
+}
+
+button {
+    font-family: monospace;
+    padding: 10px 20px;
+    font-size: 15px;
+    margin: 10px 10px 0 0;
+    background-color: transparent;
+    border: 1px solid #00ff88;
+    color: #00ff88;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:active {
+    background-color: #00ff88;
+    color: #0d1117;
+}
+
+#success {
+    margin-top: 20px;
+    display: none;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#spotifyBtn button {
+    font-family: monospace;
+    padding: 10px 20px;
+    font-size: 15px;
+    margin-top: 10px;
+    background-color: transparent;
+    border: 1px solid #00ff88;
+    color: #00ff88;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#spotifyBtn button:active {
+    background-color: #00ff88;
+    color: #0d1117;
+}
+</style>
+</head>
+
+<body>
+<div class="terminal">
+    <h1>jasmine_valentine.exe</h1>
+    <div id="typing"></div>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">yes</button>
+        <button id="noBtn" onclick="moveNo()">no</button>
+    </div>
+
+    <div id="success">
+        > ACCESS GRANTED <br>
+        > jasmine is now officially my beautiful valentine.<br>
+        > mission successful.<br>
+    </div>
+
+    <div id="spotifyBtn" style="display: none;">
+        <button onclick="openSpotify()">click to listen to this playlist</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const lines = [
+        "> booting romantic_protocol_v2...",
+        "> scanning target: sarah jasmine...",
+        "> checking compatibility...",
+        "> bubble butt level: 100%",
+        "> smile detection: activated",
+        "> result: perfect match!",
+        "",
+        "> jasmine...",
+        "> will you be my valentine?"
+    ];
+
+    const typingDiv = document.getElementById("typing");
+    const buttons = document.querySelector(".buttons");
+
+    let lineIndex = 0;
+
+    function typeNextLine() {
+        if (lineIndex < lines.length) {
+            typingDiv.textContent += lines[lineIndex] + "\n";
+            lineIndex++;
+            setTimeout(typeNextLine, 400); // delay per line
+        } else {
+            buttons.style.display = "block";
+        }
+    }
+
+    typeNextLine();
+});
+
+function sayYes() {
+    document.getElementById("success").style.display = "block";
+    document.getElementById("spotifyBtn").style.display = "block";
+}
+
+function openSpotify() {
+    window.open('https://open.spotify.com/playlist/0eRZrYQ7fU3AMC1NRrnfQR?si=90302f73d4524981&pt=35f104df182414f8a89b91dc876c0ba5', '_blank');
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const container = document.querySelector(".buttons");
+    const maxX = container.clientWidth - btn.clientWidth;
+    const maxY = 80;
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+</script>
+</body>
+</html>
